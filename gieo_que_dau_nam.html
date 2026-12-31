@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vui Xuân Bói Quẻ Toán Học 2027 • Đinh Mùi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #FFFDF5;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(185, 28, 28, 0.12) 0px, transparent 48%),
+                radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.16) 0px, transparent 48%),
+                radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.09) 0px, transparent 48%),
+                radial-gradient(at 0% 100%, rgba(153, 27, 27, 0.10) 0px, transparent 48%),
+                linear-gradient(to right, rgba(180, 83, 9, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(180, 83, 9, 0.035) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+            overflow-x: hidden;
+        }
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        .corner-blossom {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            width: 110px;
+            height: 110px;
+            filter: drop-shadow(0 6px 10px rgba(127, 29, 29, 0.14));
+        }
+        @media (min-width: 640px) {
+            .corner-blossom {
+                width: 130px;
+                height: 130px;
+            }
+        }
+        .tet-panel {
+            background: linear-gradient(180deg, rgba(255, 253, 245, 0.96) 0%, rgba(255, 255, 255, 0.98) 100%);
+            border: 2px solid #D97706;
+            box-shadow: 0 18px 36px -14px rgba(153, 27, 27, 0.16), 0 0 0 4px rgba(254, 243, 199, 0.9);
+        }
+        .tet-result-card {
+            background: linear-gradient(155deg, #FFFDF5 0%, #FFFFFF 46%, #FEF3C7 100%);
+            border: 3px solid #991B1B;
+            box-shadow: 0 22px 44px -15px rgba(127, 29, 29, 0.25), 0 0 0 6px rgba(245, 158, 11, 0.30), inset 0 0 0 2px rgba(253, 224, 71, 0.55);
+        }
+        .tile-input {
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+        .tile-input:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px -4px rgba(185, 28, 28, 0.28);
+        }
+        @keyframes shakeCylinder {
+            0%, 100% { transform: rotate(0deg) translateY(0); }
+            20% { transform: rotate(-10deg) translateY(-6px); }
+            40% { transform: rotate(10deg) translateY(-2px); }
+            60% { transform: rotate(-8deg) translateY(-5px); }
+            80% { transform: rotate(8deg) translateY(-1px); }
+        }
+        .shaking {
+            animation: shakeCylinder 0.45s ease-in-out infinite;
+        }
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col justify-between relative">
+
+    <!-- Canvas hiệu ứng cánh hoa mai & hoa đào rơi nhẹ nhàng -->
+    <canvas id="fxCanvas" class="fixed inset-0 pointer-events-none w-full h-full" style="z-index: 0;"></canvas>
+
+    <!-- Hoa Mai Vàng góc trên trái -->
+    <svg class="corner-blossom top-0 left-0" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M-6 12 C28 18, 54 38, 88 22" stroke="#78350F" stroke-width="4" stroke-linecap="round"/>
+        <path d="M18 20 C22 42, 16 68, 32 88" stroke="#78350F" stroke-width="3" stroke-linecap="round"/>
+        <g transform="translate(36, 30)">
+            <ellipse cx="0" cy="-12" rx="8" ry="11" fill="#FDE047" stroke="#D97706" stroke-width="1"/>
+            <ellipse cx="11" cy="-3" rx="8" ry="11" fill="#FDE047" stroke="#D97706" stroke-width="1" transform="rotate(72 11 -3)"/>
+            <ellipse cx="7" cy="10" rx="8" ry="11" fill="#FDE047" stroke="#D97706" stroke-width="1" transform="rotate(144 7 10)"/>
+            <ellipse cx="-7" cy="10" rx="8" ry="11" fill="#FDE047" stroke="#D97706" stroke-width="1" transform="rotate(216 -7 10)"/>
+            <ellipse cx="-11" cy="-3" rx="8" ry="11" fill="#FDE047" stroke="#D97706" stroke-width="1" transform="rotate(288 -11 -3)"/>
+            <circle cx="0" cy="0" r="5" fill="#B91C1C"/>
+            <circle cx="0" cy="0" r="2" fill="#FEF08A"/>
+        </g>
+        <g transform="translate(78, 22) scale(0.72)">
+            <ellipse cx="0" cy="-12" rx="8" ry="11" fill="#FACC15" stroke="#D97706" stroke-width="1"/>
+            <ellipse cx="11" cy="-3" rx="8" ry="11" fill="#FACC15" stroke="#D97706" stroke-width="1" transform="rotate(72 11 -3)"/>
+            <ellipse cx="7" cy="10" rx="8" ry="11" fill="#FACC15" stroke="#D97706" stroke-width="1" transform="rotate(144 7 10)"/>
+            <ellipse cx="-7" cy="10" rx="8" ry="11" fill="#FACC15" stroke="#D97706" stroke-width="1" transform="rotate(216 -7 10)"/>
+            <ellipse cx="-11" cy="-3" rx="8" ry="11" fill="#FACC15" stroke="#D97706" stroke-width="1" transform="rotate(288 -11 -3)"/>
+            <circle cx="0" cy="0" r="5" fill="#991B1B"/>
+        </g>
+        <g transform="translate(26, 76) scale(0.65)">
+            <ellipse cx="0" cy="-12" rx="8" ry="11" fill="#FDE047" stroke="#D97706" stroke-width="1"/>
+            <ellipse cx="11" cy="-3" rx="8" ry="11" fill="#FDE047" stroke="#D97706" stroke-width="1" transform="rotate(72 11 -3)"/>
+            <ellipse cx="7" cy="10" rx="8" ry="11" fill="#FDE047" stroke="#D97706" stroke-width="1" transform="rotate(144 7 10)"/>
+            <ellipse cx="-7" cy="10" rx="8" ry="11" fill="#FDE047" stroke="#D97706" stroke-width="1" transform="rotate(216 -7 10)"/>
+            <ellipse cx="-11" cy="-3" rx="8" ry="11" fill="#FDE047" stroke="#D97706" stroke-width="1" transform="rotate(288 -11 -3)"/>
+            <circle cx="0" cy="0" r="5" fill="#B91C1C"/>
+        </g>
+    </svg>
+
+    <!-- Hoa Đào Hồng góc trên phải -->
+    <svg class="corner-blossom top-0 right-0" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M146 12 C112 18, 86 38, 52 22" stroke="#78350F" stroke-width="4" stroke-linecap="round"/>
+        <path d="M122 20 C118 42, 124 68, 108 88" stroke="#78350F" stroke-width="3" stroke-linecap="round"/>
+        <g transform="translate(104, 30)">
+            <ellipse cx="0" cy="-12" rx="8" ry="11" fill="#F9A8D4" stroke="#DB2777" stroke-width="1"/>
+            <ellipse cx="11" cy="-3" rx="8" ry="11" fill="#F9A8D4" stroke="#DB2777" stroke-width="1" transform="rotate(72 11 -3)"/>
+            <ellipse cx="7" cy="10" rx="8" ry="11" fill="#F9A8D4" stroke="#DB2777" stroke-width="1" transform="rotate(144 7 10)"/>
+            <ellipse cx="-7" cy="10" rx="8" ry="11" fill="#F9A8D4" stroke="#DB2777" stroke-width="1" transform="rotate(216 -7 10)"/>
+            <ellipse cx="-11" cy="-3" rx="8" ry="11" fill="#F9A8D4" stroke="#DB2777" stroke-width="1" transform="rotate(288 -11 -3)"/>
+            <circle cx="0" cy="0" r="5" fill="#F59E0B"/>
+            <circle cx="0" cy="0" r="2" fill="#FEF08A"/>
+        </g>
+        <g transform="translate(62, 22) scale(0.72)">
+            <ellipse cx="0" cy="-12" rx="8" ry="11" fill="#F472B6" stroke="#BE185D" stroke-width="1"/>
+            <ellipse cx="11" cy="-3" rx="8" ry="11" fill="#F472B6" stroke="#BE185D" stroke-width="1" transform="rotate(72 11 -3)"/>
+            <ellipse cx="7" cy="10" rx="8" ry="11" fill="#F472B6" stroke="#BE185D" stroke-width="1" transform="rotate(144 7 10)"/>
+            <ellipse cx="-7" cy="10" rx="8" ry="11" fill="#F472B6" stroke="#BE185D" stroke-width="1" transform="rotate(216 -7 10)"/>
+            <ellipse cx="-11" cy="-3" rx="8" ry="11" fill="#F472B6" stroke="#BE185D" stroke-width="1" transform="rotate(288 -11 -3)"/>
+            <circle cx="0" cy="0" r="5" fill="#F59E0B"/>
+        </g>
+        <g transform="translate(114, 76) scale(0.65)">
+            <ellipse cx="0" cy="-12" rx="8" ry="11" fill="#F9A8D4" stroke="#DB2777" stroke-width="1"/>
+            <ellipse cx="11" cy="-3" rx="8" ry="11" fill="#F9A8D4" stroke="#DB2777" stroke-width="1" transform="rotate(72 11 -3)"/>
+            <ellipse cx="7" cy="10" rx="8" ry="11" fill="#F9A8D4" stroke="#DB2777" stroke-width="1" transform="rotate(144 7 10)"/>
+            <ellipse cx="-7" cy="10" rx="8" ry="11" fill="#F9A8D4" stroke="#DB2777" stroke-width="1" transform="rotate(216 -7 10)"/>
+            <ellipse cx="-11" cy="-3" rx="8" ry="11" fill="#F9A8D4" stroke="#DB2777" stroke-width="1" transform="rotate(288 -11 -3)"/>
+            <circle cx="0" cy="0" r="5" fill="#F59E0B"/>
+        </g>
+    </svg>
+
+    <!-- Hoa Đào Hồng góc dưới trái -->
+    <svg class="corner-blossom bottom-0 left-0" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M-6 128 C28 118, 56 102, 86 116" stroke="#78350F" stroke-width="4" stroke-linecap="round"/>
+        <path d="M18 116 C22 92, 18 72, 34 56" stroke="#78350F" stroke-width="3" stroke-linecap="round"/>
+        <g transform="translate(34, 108) scale(0.95)">
+            <ellipse cx="0" cy="-12" rx="8" ry="11" fill="#F9A8D4" stroke="#DB2777" stroke-width="1"/>
+            <ellipse cx="11" cy="-3" rx="8" ry="11" fill="#F9A8D4" stroke="#DB2777" stroke-width="1" transform="rotate(72 11 -3)"/>
+            <ellipse cx="7" cy="10" rx="8" ry="11" fill="#F9A8D4" stroke="#DB2777" stroke-width="1" transform="rotate(144 7 10)"/>
+            <ellipse cx="-7" cy="10" rx="8" ry="11" fill="#F9A8D4" stroke="#DB2777" stroke-width="1" transform="rotate(216 -7 10)"/>
+            <ellipse cx="-11" cy="-3" rx="8" ry="11" fill="#F9A8D4" stroke="#DB2777" stroke-width="1" transform="rotate(288 -11 -3)"/>
+            <circle cx="0" cy="0" r="5" fill="#F59E0B"/>
+        </g>
+        <g transform="translate(76, 114) scale(0.68)">
+            <ellipse cx="0" cy="-12" rx="8" ry="11" fill="#F472B6" stroke="#BE185D" stroke-width="1"/>
+            <ellipse cx="11" cy="-3" rx="8" ry="11" fill="#F472B6" stroke="#BE185D" stroke-width="1" transform="rotate(72 11 -3)"/>
+            <ellipse cx="7" cy="10" rx="8" ry="11" fill="#F472B6" stroke="#BE185D" stroke-width="1" transform="rotate(144 7 10)"/>
+            <ellipse cx="-7" cy="10" rx="8" ry="11" fill="#F472B6" stroke="#BE185D" stroke-width="1" transform="rotate(216 -7 10)"/>
+            <ellipse cx="-11" cy="-3" rx="8" ry="11" fill="#F472B6" stroke="#BE185D" stroke-width="1" transform="rotate(288 -11 -3)"/>
+            <circle cx="0" cy="0" r="5" fill="#F59E0B"/>
+        </g>
+    </svg>
+
+    <!-- Hoa Mai Vàng góc dưới phải -->
+    <svg class="corner-blossom bottom-0 right-0" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M146 128 C112 118, 84 102, 54 116" stroke="#78350F" stroke-width="4" stroke-linecap="round"/>
+        <path d="M122 116 C118 92, 122 72, 106 56" stroke="#78350F" stroke-width="3" stroke-linecap="round"/>
+        <g transform="translate(106, 108) scale(0.95)">
+            <ellipse cx="0" cy="-12" rx="8" ry="11" fill="#FDE047" stroke="#D97706" stroke-width="1"/>
+            <ellipse cx="11" cy="-3" rx="8" ry="11" fill="#FDE047" stroke="#D97706" stroke-width="1" transform="rotate(72 11 -3)"/>
+            <ellipse cx="7" cy="10" rx="8" ry="11" fill="#FDE047" stroke="#D97706" stroke-width="1" transform="rotate(144 7 10)"/>
+            <ellipse cx="-7" cy="10" rx="8" ry="11" fill="#FDE047" stroke="#D97706" stroke-width="1" transform="rotate(216 -7 10)"/>
+            <ellipse cx="-11" cy="-3" rx="8" ry="11" fill="#FDE047" stroke="#D97706" stroke-width="1" transform="rotate(288 -11 -3)"/>
+            <circle cx="0" cy="0" r="5" fill="#B91C1C"/>
+        </g>
+        <g transform="translate(64, 114) scale(0.68)">
+            <ellipse cx="0" cy="-12" rx="8" ry="11" fill="#FACC15" stroke="#D97706" stroke-width="1"/>
+            <ellipse cx="11" cy="-3" rx="8" ry="11" fill="#FACC15" stroke="#D97706" stroke-width="1" transform="rotate(72 11 -3)"/>
+            <ellipse cx="7" cy="10" rx="8" ry="11" fill="#FACC15" stroke="#D97706" stroke-width="1" transform="rotate(144 7 10)"/>
+            <ellipse cx="-7" cy="10" rx="8" ry="11" fill="#FACC15" stroke="#D97706" stroke-width="1" transform="rotate(216 -7 10)"/>
+            <ellipse cx="-11" cy="-3" rx="8" ry="11" fill="#FACC15" stroke="#D97706" stroke-width="1" transform="rotate(288 -11 -3)"/>
+            <circle cx="0" cy="0" r="5" fill="#991B1B"/>
+        </g>
+    </svg>
+
+    <!-- Nội dung chính -->
+    <div class="relative w-full max-w-4xl mx-auto px-4 py-8 sm:py-10 flex-grow" style="z-index: 10;">
+
+        <!-- Header -->
+        <header class="text-center mb-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-800 text-amber-200 text-xs sm:text-sm font-semibold shadow-md border border-amber-400/50 mb-3">
+                <span>🧨</span>
+                <span>XUÂN ĐINH MÙI 2027</span>
+                <span>🧧</span>
+            </div>
+            <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-red-900 tracking-tight drop-shadow-sm">
+                Vui Xuân Bói Quẻ Toán Học 2027
+            </h1>
+            <p class="text-amber-800 text-sm sm:text-base mt-2 font-medium">
+                Gieo 4 chữ cái • Chọn 4 con số • Phối màu cát tường • Giải mã định mệnh bằng đại số
+            </p>
+            <p class="text-xs font-semibold text-red-700/80 mt-1 tracking-widest">© NDHUY</p>
+        </header>
+
+        <!-- KHUNG NHẬP LIỆU -->
+        <section id="inputSection" class="tet-panel rounded-3xl p-5 sm:p-8 mb-6 transition-all">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-amber-200">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-red-900">Thiết lập thông số quẻ đầu năm</h2>
+                    <p class="text-xs sm:text-sm text-slate-600">Cùng 1 bộ (4 chữ + 4 số + 1 màu) sẽ luôn cho ra đúng 1 quẻ duy nhất!</p>
+                </div>
+                <button id="randomBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-400 text-sm font-bold transition shadow-sm">
+                    <span>🎲</span>
+                    <span>Gieo ngẫu nhiên nhanh</span>
+                </button>
+            </div>
+
+            <!-- Họ tên / Biệt danh -->
+            <div class="mb-6">
+                <label for="userNameInput" class="block text-sm font-bold text-red-900 mb-2">
+                    Họ tên / Biệt danh <span class="font-normal text-slate-500">(tùy chọn)</span>
+                </label>
+                <input id="userNameInput" type="text" maxlength="40" placeholder="Ví dụ: Thầy Huy Toán, Minh Anh, Bạn giấu tên..."
+                    class="w-full px-4 py-3 rounded-xl border-2 border-amber-200 bg-white focus:outline-none focus:border-red-700 text-sm sm:text-base">
+            </div>
+
+            <!-- 4 chữ cái + 4 con số -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <label class="block text-sm font-bold text-red-900 mb-2">
+                        1. Nhập 4 chữ cái yêu thích <span class="text-amber-700 font-normal">(A–Z)</span>
+                    </label>
+                    <div class="grid grid-cols-4 gap-3">
+                        <input type="text" maxlength="1" data-group="letter" data-idx="0" class="tile-input letter-input w-full h-14 text-center text-2xl font-extrabold uppercase rounded-2xl border-2 border-red-200 bg-red-50/40 text-red-900 focus:outline-none focus:border-red-700" placeholder="T">
+                        <input type="text" maxlength="1" data-group="letter" data-idx="1" class="tile-input letter-input w-full h-14 text-center text-2xl font-extrabold uppercase rounded-2xl border-2 border-red-200 bg-red-50/40 text-red-900 focus:outline-none focus:border-red-700" placeholder="O">
+                        <input type="text" maxlength="1" data-group="letter" data-idx="2" class="tile-input letter-input w-full h-14 text-center text-2xl font-extrabold uppercase rounded-2xl border-2 border-red-200 bg-red-50/40 text-red-900 focus:outline-none focus:border-red-700" placeholder="A">
+                        <input type="text" maxlength="1" data-group="letter" data-idx="3" class="tile-input letter-input w-full h-14 text-center text-2xl font-extrabold uppercase rounded-2xl border-2 border-red-200 bg-red-50/40 text-red-900 focus:outline-none focus:border-red-700" placeholder="N">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-red-900 mb-2">
+                        2. Nhập 4 con số yêu thích <span class="text-amber-700 font-normal">(0–9)</span>
+                    </label>
+                    <div class="grid grid-cols-4 gap-3">
+                        <input type="text" inputmode="numeric" maxlength="1" data-group="number" data-idx="0" class="tile-input number-input w-full h-14 text-center text-2xl font-extrabold rounded-2xl border-2 border-amber-300 bg-amber-50/50 text-amber-900 focus:outline-none focus:border-amber-600" placeholder="2">
+                        <input type="text" inputmode="numeric" maxlength="1" data-group="number" data-idx="1" class="tile-input number-input w-full h-14 text-center text-2xl font-extrabold rounded-2xl border-2 border-amber-300 bg-amber-50/50 text-amber-900 focus:outline-none focus:border-amber-600" placeholder="0">
+                        <input type="text" inputmode="numeric" maxlength="1" data-group="number" data-idx="2" class="tile-input number-input w-full h-14 text-center text-2xl font-extrabold rounded-2xl border-2 border-amber-300 bg-amber-50/50 text-amber-900 focus:outline-none focus:border-amber-600" placeholder="2">
+                        <input type="text" inputmode="numeric" maxlength="1" data-group="number" data-idx="3" class="tile-input number-input w-full h-14 text-center text-2xl font-extrabold rounded-2xl border-2 border-amber-300 bg-amber-50/50 text-amber-900 focus:outline-none focus:border-amber-600" placeholder="7">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chọn 1 trong 8 màu sắc -->
+            <div class="mb-7">
+                <label class="block text-sm font-bold text-red-900 mb-3">
+                    3. Chọn 1 màu sắc cát tường yêu thích
+                </label>
+                <div id="colorPalette" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+            </div>
+
+            <!-- Nút Lắc ống xăm -->
+            <div class="text-center">
+                <button id="castBtn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-red-800 via-red-700 to-amber-600 hover:from-red-900 hover:to-amber-700 text-amber-100 text-base sm:text-lg font-extrabold shadow-xl border-2 border-amber-300 transition transform hover:-translate-y-0.5 active:translate-y-0">
+                    <span>🎋</span>
+                    <span>Lắc ống xăm &amp; Xem quẻ 2027</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- HIỆU ỨNG LẮC ỐNG XĂM -->
+        <section id="loadingSection" class="hidden tet-panel rounded-3xl p-8 text-center mb-6">
+            <div class="text-6xl inline-block shaking mb-4">🎋</div>
+            <h3 class="text-xl font-bold text-red-900 mb-2">Đang tính định thức vận mệnh 2027...</h3>
+            <p id="loadingText" class="text-sm text-amber-800 font-medium mb-4">Đang khử Gauss năng lượng tiêu cực...</p>
+            <div class="w-full max-w-md mx-auto h-3 bg-amber-100 rounded-full overflow-hidden border border-amber-300">
+                <div id="loadingBar" class="h-full bg-gradient-to-r from-red-700 to-amber-500 transition-all duration-300" style="width: 10%;"></div>
+            </div>
+        </section>
+
+        <!-- THẺ QUẺ KẾT QUẢ -->
+        <section id="resultSection" class="hidden tet-result-card rounded-3xl p-5 sm:p-8 mb-6">
+            <div class="text-center border-b-2 border-dashed border-amber-300 pb-5 mb-5">
+                <p class="text-xs sm:text-sm font-bold tracking-widest text-red-800 uppercase">Quẻ Xuân Toán Học 2027 • Năm Đinh Mùi</p>
+                <p id="resOwner" class="hidden text-sm font-bold text-amber-800 mt-1"></p>
+                <h2 id="resTitle" class="font-display text-2xl sm:text-4xl font-extrabold text-red-900 mt-2"></h2>
+                <p id="resSub" class="text-sm sm:text-base italic text-slate-600 mt-1"></p>
+                <div class="mt-4 flex flex-wrap justify-center items-center gap-2">
+                    <span id="resLuckBadge" class="px-4 py-1.5 rounded-full bg-red-800 text-amber-200 text-sm font-bold shadow"></span>
+                    <span id="resColorBadge" class="px-4 py-1.5 rounded-full text-white text-sm font-bold shadow"></span>
+                </div>
+            </div>
+
+            <!-- Khối Đại Số & Đồ Thị SVG -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+                <div class="rounded-2xl bg-stone-900 text-amber-200 p-4 border-2 border-amber-500 font-mono text-xs sm:text-sm space-y-2">
+                    <div class="text-amber-400 font-bold uppercase text-xs tracking-wider">⚡ Biểu thức định mệnh</div>
+                    <div>• 4 Chữ cái: <span id="resLetters" class="text-white font-bold"></span> (∑ASCII = <span id="resAscii" class="text-amber-300 font-bold"></span>)</div>
+                    <div>• 4 Con số: <span id="resNumbers" class="text-white font-bold"></span></div>
+                    <div>• Ma trận A = <span id="resMatrix" class="text-emerald-300 font-bold"></span></div>
+                    <div>• Định thức det(A) = <span id="resDet" class="text-yellow-300 font-extrabold"></span></div>
+                    <div>• Con số may mắn: <span id="resLuckyNums" class="text-pink-300 font-bold"></span></div>
+                </div>
+
+                <div class="rounded-2xl bg-white p-4 border-2 border-amber-300 flex flex-col justify-between">
+                    <div class="text-xs font-bold text-red-900 uppercase tracking-wider mb-1">📈 Đồ thị vận khí 12 tháng (2027)</div>
+                    <div id="resChartWrap" class="w-full h-32"></div>
+                    <div class="text-xs text-slate-600 mt-1 text-center">🚀 Thời điểm cực đại: <span id="resPeak" class="font-bold text-red-800"></span></div>
+                </div>
+            </div>
+
+            <!-- 4 mục luận giải -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                <div class="rounded-2xl bg-pink-50 border-2 border-pink-300 p-4">
+                    <h3 class="text-sm font-extrabold text-pink-800 mb-2">💖 TÌNH DUYÊN &amp; GIAO HẢO</h3>
+                    <p id="resLove" class="text-sm text-slate-700 leading-relaxed"></p>
+                </div>
+                <div class="rounded-2xl bg-amber-50 border-2 border-amber-300 p-4">
+                    <h3 class="text-sm font-extrabold text-amber-800 mb-2">💰 TÀI LỘC &amp; CÔNG DANH</h3>
+                    <p id="resWealth" class="text-sm text-slate-700 leading-relaxed"></p>
+                </div>
+                <div class="rounded-2xl bg-teal-50 border-2 border-teal-300 p-4">
+                    <h3 class="text-sm font-extrabold text-teal-800 mb-2">🌿 SỨC KHỎE &amp; NĂNG LƯỢNG</h3>
+                    <p id="resHealth" class="text-sm text-slate-700 leading-relaxed"></p>
+                </div>
+                <div class="rounded-2xl bg-red-50 border-2 border-red-300 p-4">
+                    <h3 class="text-sm font-extrabold text-red-900 mb-2">📜 ĐỊNH LÝ CẦN NHỚ 2027</h3>
+                    <p id="resAdvice" class="text-sm text-slate-700 leading-relaxed"></p>
+                </div>
+            </div>
+
+            <!-- Mẹo hóa giải -->
+            <div class="rounded-2xl bg-white border-2 border-amber-400 p-4 mb-5">
+                <h3 class="text-sm font-extrabold text-red-900 mb-1">🛡️ MẸO HÓA GIẢI HÀI HƯỚC</h3>
+                <p id="resTip" class="text-sm text-slate-700 leading-relaxed"></p>
+            </div>
+
+            <!-- Nút hành động -->
+            <div class="flex flex-wrap justify-center gap-3">
+                <button id="copyBtn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow transition">
+                    <span>📄</span><span>Sao chép nội dung quẻ</span>
+                </button>
+                <button id="downloadBtn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-red-800 hover:bg-red-900 text-amber-100 font-bold text-sm shadow transition">
+                    <span>🖼️</span><span>Tải thiệp quẻ (PNG)</span>
+                </button>
+                <button id="recastBtn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-red-50 text-red-900 border-2 border-red-200 font-bold text-sm shadow-sm transition">
+                    <span>🔁</span><span>Gieo quẻ khác</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- LỊCH SỬ GIEO QUẺ -->
+        <section id="historySection" class="tet-panel rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <h2 class="text-base sm:text-lg font-bold text-red-900">
+                    🗂️ Lịch sử gieo quẻ (<span id="historyCount">0</span>)
+                </h2>
+                <div class="flex flex-wrap gap-2">
+                    <button id="exportCsvBtn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow transition">
+                        📥 Xuất CSV
+                    </button>
+                    <button id="clearHistoryBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs sm:text-sm font-semibold transition">
+                        Xóa lịch sử
+                    </button>
+                </div>
+            </div>
+            <div id="historyList" class="space-y-2 max-h-64 overflow-y-auto pr-1 text-xs sm:text-sm"></div>
+        </section>
+
+        <footer class="text-center text-xs text-red-900/70 mt-8 pb-4 font-medium">
+            Chúc Mừng Năm Mới Đinh Mùi 2027 • Vui Xuân Bói Quẻ Toán Học • © NDHUY
+        </footer>
+    </div>
+
+    <!-- Toast thông báo -->
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 px-5 py-3 rounded-2xl bg-stone-900 text-amber-200 text-sm font-bold shadow-2xl border border-amber-400 flex items-center gap-2" style="z-index: 70;">
+        <span id="toastIcon">✅</span>
+        <span id="toastMsg">Thông báo</span>
+    </div>
+
+    <!-- Canvas ẩn để xuất ảnh PNG 900x1200 -->
+    <canvas id="exportCanvas" width="900" height="1200" class="hidden"></canvas>
+
+    <script>
+        /* =========================================================
+           CẤU HÌNH GỬI DỮ LIỆU NGẦM VỀ GOOGLE SHEETS / DRIVE
+           Hướng dẫn: Dán URL Web App của Google Apps Script vào giữa
+           cặp dấu ngoặc kép bên dưới khi triển khai lên GitHub Pages
+           hoặc chạy trên máy cá nhân. Để trống "" nếu chưa dùng.
+        ========================================================= */
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjwUwY2SOv-thtV7S4GqNYjzLiJ1I33udqiIu_EjOI5Nfa2nUG9N03eWejIlfEqYKJ/exec";
+
+        async function sendResultToSheet(payload) {
+            if (!GOOGLE_SCRIPT_URL || !GOOGLE_SCRIPT_URL.trim()) return;
+            try {
+                await fetch(GOOGLE_SCRIPT_URL.trim(), {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+            } catch (err) {
+                console.warn('Không thể gửi dữ liệu ngầm:', err);
+            }
+        }
+
+        /* =========================================================
+           1. DỮ LIỆU MÀU SẮC & KHO LUẬN GIẢI TOÁN HỌC
+        ========================================================= */
+        const COLORS = [
+            { id: 'do-son', name: 'Đỏ Son', hex: '#B91C1C' },
+            { id: 'vang-mai', name: 'Vàng Mai', hex: '#D97706' },
+            { id: 'xanh-navy', name: 'Xanh Navy', hex: '#1E3A8A' },
+            { id: 'xanh-teal', name: 'Xanh Teal', hex: '#0D9488' },
+            { id: 'hong-dao', name: 'Hồng Đào', hex: '#DB2777' },
+            { id: 'tim-hue', name: 'Tím Huế', hex: '#7C3AED' },
+            { id: 'cam-quyt', name: 'Cam Quýt', hex: '#EA580C' },
+            { id: 'xanh-ngoc', name: 'Xanh Ngọc', hex: '#059669' }
+        ];
+
+        const FORTUNE_TITLES = [
+            { title: 'Đại Cát Vô Cực (+∞)', sub: 'Đạo hàm hạnh phúc luôn dương trên mọi khoảng thời gian!' },
+            { title: 'Hàm Số Đồng Biến', sub: 'Càng đi càng lên, đồ thị cuộc đời dốc đứng như tên lửa!' },
+            { title: 'Định Thức Bất Khả Bại', sub: 'det(A) ≠ 0 nên nghịch đảo khó khăn nào cũng xử đẹp!' },
+            { title: 'Tích Phân Thịnh Vượng', sub: 'Diện tích dưới đường cong may mắn phủ kín cả năm Đinh Mùi!' },
+            { title: 'Số Nguyên Tố Độc Bản', sub: 'Chỉ chia hết cho 1 và chính mình — khí chất không thể pha trộn!' },
+            { title: 'Cấp Số Nhân Phát Lộc', sub: 'Công bội q > 1, niềm vui và ví tiền tự nhân lên đều đặn!' },
+            { title: 'Điểm Cực Đại Toàn Cục', sub: 'Đứng ngay đỉnh đồ thị năm 2027, gió xuân thổi mát rượi!' },
+            { title: 'Ánh Xạ Song Ánh Cát Tường', sub: 'Cho đi 1 niềm vui nhận lại đúng 1 cơ hội vàng, không hao hụt!' }
+        ];
+
+        const LOVE_LIST = [
+            'Trái tim bạn năm nay giống hàm sin(x): lúc lên lúc xuống nhưng biên độ luôn êm ái và cực kỳ dễ thương.',
+            'Người ấy xuất hiện đúng như nghiệm duy nhất của phương trình bậc nhất: giải một lần là trúng phóc.',
+            'Bạn và đối phương năm nay hợp nhau như cặp tam giác đồng dạng, khác chút tỷ lệ nhưng chung một góc nhìn.',
+            'Tình duyên hội tụ nhanh hơn dãy số q = 0.5, cứ mở lòng một chút là tín hiệu tốt kéo về tới tấp.',
+            'Nếu có hiểu lầm nhỏ, hãy xem như sai số làm tròn: bỏ qua phần thập phân, giữ lại phần nguyên chân thành.',
+            'Năm 2027, sức hút của bạn có đạo hàm bậc hai dương — càng trò chuyện lâu càng tăng tốc độ quý mến.',
+            'Đừng tìm người hoàn hảo như π tròn trịa; người hợp nhất với bạn là người chịu cùng bạn tính gần đúng hạnh phúc.',
+            'Hai đường thẳng song song vẫn có thể gặp nhau ở vô cực, còn bạn và người thương gặp nhau ngay tại quán trà sữa.',
+            'Năm nay bạn giao tiếp mượt như đồ thị hàm liên tục, không có điểm gián đoạn nào trong các mối quan hệ.',
+            'Hãy đặt điều kiện xác định rõ ràng cho cảm xúc: mẫu số niềm tin phải luôn khác 0 thì tình cảm mới bền vững.',
+            'Nếu lỡ "đơn phương", nhớ rằng vectơ chỉ phương của bạn rất chuẩn, chỉ cần đổi góc tọa độ là có người đón.',
+            'Bạn bè xung quanh đóng vai trò hệ số tích cực, giúp phương trình niềm vui của bạn luôn có nghiệm đẹp.',
+            'Đừng vội kết luận chỉ từ một dữ kiện; trong xác suất cũng như tình cảm, mẫu càng lớn độ tin cậy càng cao.',
+            'Năm Đinh Mùi rất đẹp để nâng cấp mối quan hệ từ tập hợp rời rạc thành một khoảng đóng vững chắc.',
+            'Lời khen đúng lúc của bạn giống hằng số C trong tích phân — nhỏ thôi nhưng thiếu là mất điểm cả bài.',
+            'Ai đó đang âm thầm chấm điểm bạn 10/10 ở phần trình bày nụ cười, hãy tự tin phát huy nhé.',
+            'Tranh luận vui với người thân giống phép cộng hai vectơ ngược hướng: chọn đúng độ lớn sẽ về đúng vị trí cân bằng.',
+            'Đừng biến chuyện tình cảm thành hệ phương trình vô số ẩn; đôi khi chỉ cần hỏi thẳng là ra đáp số.',
+            'Năm 2027, duyên lành của bạn nằm gần các buổi gặp gỡ đầu năm — nhớ diện màu sắc may mắn đã chọn.',
+            'Sự lắng nghe chân thành chính là đường tiệm cận đẹp nhất đưa bạn lại gần trái tim mọi người.',
+            'Nếu gặp người hay cằn nhằn, hãy áp dụng trị tuyệt đối: lọc bỏ dấu trừ, chỉ giữ lại phần quan tâm.',
+            'Bạn sắp nhận được một tin nhắn bất ngờ làm tim nhảy vọt như hàm mũ e^x.',
+            'Mối quan hệ cũ nếu đã hết chu kỳ thì hãy nhẹ nhàng đóng ngoặc vuông, mở ngoặc tròn cho chương mới.',
+            'Sự hài hước Toán học của bạn năm nay chính là vũ khí bí mật khiến ai nói chuyện cũng bật cười.',
+            'Tình cảm gia đình năm nay đạt giá trị lớn nhất trên đoạn [Mùng 1, Giao thừa năm sau].'
+        ];
+
+        const WEALTH_LIST = [
+            'Ví tiền của bạn năm nay tăng trưởng theo cấp số nhân, miễn là đừng trừ đi quá nhiều vì những cú "chốt đơn" nửa đêm.',
+            'Cơ hội tài lộc đến như định lý Talet: chỉ cần đặt đường song song đúng chỗ là tỷ lệ thu nhập đẹp ngay.',
+            'Công việc có lúc phức tạp như tích phân từng phần, nhưng làm đúng thứ tự u và dv thì ra đáp số cực nhanh.',
+            'Năm 2027, năng suất của bạn gấp đôi bình thường nhờ biết rút gọn các thừa số chung không cần thiết.',
+            'Tiền bạc có xu hướng tụ về như các điểm nằm trong hình tròn bán kính R lớn — càng kiên trì càng đầy.',
+            'Trước khi quyết định chi lớn, hãy làm phép thử đạo hàm: nếu giá trị nhận lại đồng biến thì mới gật đầu.',
+            'Quý nhân năm nay của bạn có thể là đồng nghiệp hoặc người thầy, mang đến một "gợi ý vàng" giúp gỡ rối.',
+            'Thu nhập phụ có khả năng xuất hiện bất ngờ như một nghiệm đẹp ngoài dự đoán của máy tính cầm tay.',
+            'Đừng so sánh tốc độ đi của mình với người khác; hàm logarit đi chậm lúc đầu nhưng rất bền đường dài.',
+            'Mục tiêu năm 2027 rất dễ đạt nếu bạn chia nhỏ thành các bước quy nạp: xong bước k là bước k+1 tự sáng.',
+            'Giữ thói quen ghi chép thu chi như lập bảng biến thiên, bạn sẽ thấy ngay điểm rơi cần tiết kiệm.',
+            'Sự chỉn chu trong từng chi tiết nhỏ giúp bạn cộng thêm hàng loạt điểm thưởng trong mắt sếp và khách hàng.',
+            'Kế hoạch bị trì hoãn không phải vô nghiệm, chỉ là cần đổi biến số thời gian sang quý tiếp theo.',
+            'Năm Đinh Mùi ưu ái những ai dám thử phương pháp giải mới thay vì lặp lại lối mòn cũ.',
+            'Một ý tưởng chợt lóe lên lúc nghỉ ngơi có thể trở thành hằng số sinh lời suốt cả năm.',
+            'Đầu tư vào tri thức và kỹ năng luôn có lãi suất kép cao nhất mà không sợ biến động thị trường.',
+            'Nếu gặp bài toán khó ở cơ quan, hãy thử phản chứng: loại trừ các phương án sai sẽ lộ ngay đường đúng.',
+            'Cuối năm 2027, nhìn lại bảng tổng kết tài chính bạn sẽ thấy tổng sigma đẹp hơn mong đợi nhiều.',
+            'Hãy đặt ngân sách mua sắm vào một khoảng bị chặn trên để ví tiền luôn giữ được độ an toàn.',
+            'Cơ hội hợp tác mới giống phép nhân ma trận: sắp đúng thứ tự đối tác sẽ tạo ra kết quả vượt trội.',
+            'Sự đúng giờ chính là hệ số góc đẹp giúp đồ thị uy tín của bạn tăng đều không gián đoạn.',
+            'Tránh quyết định tài chính khi tâm trạng đang âm; đợi khi biểu đồ cảm xúc quay về vùng dương hãy ký.',
+            'Năm nay có lộc ăn uống và quà tặng nhỏ từ những người bạn lâu ngày không gặp.',
+            'Kiên nhẫn giải từng bước gọn gàng sẽ giúp bạn tránh sai dấu những khoản tiền quan trọng.',
+            'Đừng quên tự thưởng cho bản thân một khoản nhỏ mỗi khi hoàn thành một cột mốc công việc!'
+        ];
+
+        const HEALTH_LIST = [
+            'Pin năng lượng của bạn năm nay sạc rất nhanh, chỉ cần ngủ đủ 7–8 tiếng là hồi phục gần như 100%.',
+            'Lưng và cổ vai gáy cần được "giãn trục tọa độ" thường xuyên sau mỗi 45 phút ngồi máy tính.',
+            'Uống đủ nước mỗi ngày là hằng số cơ bản nhất giúp mọi phản ứng trong cơ thể hoạt động trơn tru.',
+            'Tâm trạng tích cực giúp hệ miễn dịch mạnh lên theo hàm mũ — cười nhiều là liều thuốc rẻ nhất.',
+            'Hãy giảm bớt đường tinh luyện như cách rút gọn biểu thức cồng kềnh, người sẽ nhẹ nhõm hơn hẳn.',
+            'Đi bộ 20 phút mỗi chiều giúp não bộ làm mới như bấm nút AC trên máy tính cầm tay.',
+            'Giấc ngủ trước 23h chính là phép biến đổi giúp ngày hôm sau của bạn không bị "sai số hệ thống".',
+            'Mắt bạn cần nghỉ ngơi theo quy tắc 20-20-20 để không bị mờ như đồ thị độ phân giải thấp.',
+            'Ăn uống đúng giờ giúp dạ dày giữ nhịp tuần hoàn ổn định hơn cả hàm cos(x).',
+            'Khi áp lực tăng cao, hít thở sâu 4 nhịp sẽ kéo đường cong căng thẳng về gần trục hoành.',
+            'Thể thao nhẹ nhàng đầu xuân như đạp xe hay cầu lông sẽ kích hoạt vận khí rực rỡ cả năm.',
+            'Đừng ôm đồm quá nhiều việc cùng lúc kẻo bộ nhớ tạm RAM của não bị tràn.',
+            'Mỗi sáng vươn vai 5 phút giúp lưu thông khí huyết chuẩn như dòng chảy qua mặt cắt tối ưu.',
+            'Hạn chế lướt điện thoại khuya để đôi mắt không phải tăng độ kính theo cấp số cộng.',
+            'Một tách trà ấm buổi sáng sẽ giữ nhiệt lượng tinh thần ổn định suốt buổi làm việc.',
+            'Cơ thể bạn gửi tín hiệu mệt giống cảnh báo "Syntax Error" — nhớ dừng lại nghỉ thay vì cố bấm tiếp.',
+            'Duy trì thói quen giãn cơ giúp dẻo dai hơn và giảm hẳn cảm giác uể oải đầu tuần.',
+            'Hít thở không khí ngoài trời nhiều hơn giúp chỉ số oxy và sự sáng tạo cùng đồng biến.',
+            'Đừng bỏ bữa sáng vì đó là "điều kiện ban đầu" quyết định hiệu suất cả một ngày dài.',
+            'Âm nhạc nhẹ nhàng buổi tối sẽ làm mượt mọi tần số dao động trong tâm trí bạn.',
+            'Thăm khám sức khỏe định kỳ giống kiểm tra đáp số: an tâm tuyệt đối trước khi bước tiếp.',
+            'Tắm nắng sớm 10 phút giúp nạp vitamin D tự nhiên như sạc pin năng lượng mặt trời.',
+            'Giữ ấm vùng cổ khi trời se lạnh để không bị cảm vặt làm gián đoạn kế hoạch vui xuân.',
+            'Sắp xếp góc học tập, làm việc gọn gàng cũng là một cách dọn sạch năng lượng cho tinh thần.',
+            'Sức khỏe tốt là tập mẹ chứa mọi ước mơ — giữ vững số 1 này thì thêm bao nhiêu số 0 cũng quý.'
+        ];
+
+        const ADVICE_LIST = [
+            'Định lý 1: Đừng bao giờ chia niềm vui cho 0 vì hạnh phúc sẽ trở nên không xác định!',
+            'Định lý 2: Sai ở bước đầu thì sửa ngay, đừng kéo dài sai dấu xuống tận dòng kết luận.',
+            'Định lý 3: Hai người giỏi chưa chắc đã hơn một người giỏi biết phối hợp đúng hướng.',
+            'Định lý 4: Sự kiên trì là giới hạn lim của nỗ lực khi thời gian tiến ra vô cực.',
+            'Định lý 5: Không có bài toán nào vô nghiệm nếu bạn chịu đổi sang một hệ quy chiếu rộng hơn.',
+            'Định lý 6: Giữ tâm bình tĩnh như góc vuông 90° thì mọi đường nghiêng đều trở nên dễ đo.',
+            'Định lý 7: Làm tròn sự bao dung lên trên và làm tròn sự nóng nảy xuống dưới.',
+            'Định lý 8: Một lời cảm ơn chân thành có giá trị tương đương một đẳng thức đẹp.',
+            'Định lý 9: Trước khi chứng minh mình đúng, hãy kiểm tra xem giả thiết của mình có đủ chưa.',
+            'Định lý 10: Thành công hiếm khi là đường thẳng, nó thường là đường cong tăng dần có vài điểm uốn.',
+            'Định lý 11: Thời gian là hàm đơn điệu tăng — trân trọng hiện tại chính là tối ưu hóa tương lai.',
+            'Định lý 12: Học từ lỗi sai cũ giống ghi lại công thức để lần sau bấm máy không nhầm nữa.',
+            'Định lý 13: Đừng giải bài toán của người khác khi bài tập chính của mình còn chưa đặt bút.',
+            'Định lý 14: Sự tử tế luôn có tính đối xứng — bạn trao đi thế nào, cuộc đời phản chiếu lại thế ấy.',
+            'Định lý 15: Tối giản mục tiêu sẽ giúp bạn giải nhanh hơn gấp ba lần so với ôm đồm.',
+            'Định lý 16: Khi bí đường, hãy vẽ hình ra giấy — trực giác trực quan thường cứu nguy rất kịp thời.',
+            'Định lý 17: Xác suất thành công tăng vọt ngay từ khoảnh khắc bạn chịu bắt tay vào làm lần đầu.',
+            'Định lý 18: Chăm sóc nội tâm cũng quan trọng như kiểm tra điều kiện có nghĩa của căn thức.',
+            'Định lý 19: Đừng ngại hỏi người đi trước; một định lý có sẵn giúp bạn tiết kiệm cả chặng đường.',
+            'Định lý 20: Hãy chọn môi trường xung quanh có hệ số tích cực để cùng nhau đi lên.',
+            'Định lý 21: Chậm mà chắc còn hơn tính nhanh nhưng quên mất đơn vị đo cuối cùng.',
+            'Định lý 22: Mọi biến cố nhỏ chỉ là phép tịnh tiến đưa bạn sang một góc nhìn trưởng thành hơn.',
+            'Định lý 23: Biết đủ là nghiệm tối ưu đẹp nhất trong bài toán hạnh phúc đời người.',
+            'Định lý 24: Giữ cho lời nói luôn rõ nghĩa như một mệnh đề đúng, không gây hiểu lầm.',
+            'Định lý 25: Mỗi ngày tốt hơn hôm qua 1% thì cuối năm 2027 bạn đã ở một tầng cao mới.'
+        ];
+
+        const TIP_LIST = [
+            'Mỗi khi thấy lười, hãy đếm ngược 3–2–1 rồi bật dậy như vectơ pháp tuyến vuông góc với cái giường.',
+            'Nếu lỡ "bí ý tưởng", hãy đi uống một cốc nước rồi quay lại nhìn vấn đề từ góc 180°.',
+            'Mẹo hút tài lộc: giữ ví tiền gọn gàng phẳng phiu như mặt phẳng tọa độ không dính rác.',
+            'Khi gặp người nói chuyện vòng vo, hãy mỉm cười gật đầu và tự vẽ vòng tròn lượng giác trong đầu.',
+            'Nếu ngày hôm nay hơi xui, tự nhủ đây chỉ là phần tử nhiễu và ngày mai hệ thống tự cân bằng lại.',
+            'Đặt mật khẩu màn hình liên quan đến mục tiêu năm 2027 để mỗi lần mở máy là tự nhắc mình.',
+            'Trước khi tranh cãi nóng giận, hãy nhân đôi thời gian suy nghĩ và chia đôi số từ định nói.',
+            'Khi lỡ quên việc nhỏ, ghi ngay ra giấy thay vì tin vào bộ nhớ siêu ngắn hạn của não.',
+            'Tặng bản thân một sticker hoặc món đồ màu may mắn để kích hoạt hiệu ứng tâm lý tích cực.',
+            'Mỗi tối trước khi ngủ, liệt kê đúng 3 điều tốt đẹp đã xảy ra để cộng dồn năng lượng lành.',
+            'Nếu kẹt xe hay phải chờ lâu, hãy nhẩm bảng nhân hoặc nghe một bản nhạc vui để thời gian trôi nhanh.',
+            'Dọn bớt 10 bức ảnh hoặc file rác trong điện thoại giúp giải phóng cả bộ nhớ lẫn tâm trí.',
+            'Mẹo tránh "vung tay quá trán": chờ 24 giờ trước khi bấm mua bất kỳ món đồ không thiết yếu nào.',
+            'Mỗi sáng đứng thẳng và mỉm cười 10 giây trước gương để đặt dấu "+" cho cả ngày.',
+            'Khi gặp bài khó, tạm chuyển sang làm bài dễ trước để lấy đà như tính định thức con.',
+            'Hẹn giờ đứng dậy vươn vai mỗi 60 phút để không hóa thân thành hình khối bất động trên ghế.',
+            'Chủ động gửi một lời chúc Tết hài hước cho bạn cũ, biết đâu lại mở ra một cơ hội bất ngờ.',
+            'Ăn một miếng mứt gừng hoặc trái cây tươi khi tụt mood buổi chiều để nạp lại đường huyết vui vẻ.',
+            'Chia việc lớn thành từng cụm 25 phút tập trung cao độ, xong mỗi cụm tự thưởng 5 phút giải lao.',
+            'Khi không biết chọn phương án nào, hãy tung đồng xu: cảm giác bạn mong mặt nào ngửa lên chính là đáp án!'
+        ];
+
+        const PEAK_LIST = [
+            'Tháng 2 & Tháng 8 âm lịch',
+            'Giữa Quý I (tháng 3 dương lịch)',
+            'Dịp đầu mùa hạ (tháng 5)',
+            'Khoảng rằm tháng 4 & tháng 10',
+            'Tuần đầu tháng 6 rực rỡ',
+            'Dịp Trung Thu (tháng 9)',
+            'Cuối Quý III (tháng 9 – 10)',
+            'Tháng 11 — mùa gặt thành quả',
+            'Ngay từ Mùng 6 khai xuân',
+            'Ngày rằm mỗi tháng lẻ',
+            'Khung giờ vàng 9h00 – 10h30 sáng',
+            'Chiều thứ Sáu hàng tuần',
+            'Khoảng chuyển giao giữa Quý II và III',
+            'Đầu tháng 7 đầy bất ngờ',
+            'Dịp lễ 30/4 – 1/5',
+            'Tháng Chạp cuối năm tổng kết',
+            'Cuối tuần đầu tiên của tháng 4',
+            'Khoảng giữa tháng 10 mát mẻ',
+            'Ngày mùng 10 hàng tháng',
+            'Bất cứ lúc nào bạn giữ nụ cười tự tin!'
+        ];
+
+        /* =========================================================
+           2. TRẠNG THÁI & TIỆN ÍCH CƠ BẢN
+        ========================================================= */
+        const LS_HISTORY_KEY = 'bqth2027_history';
+
+        let selectedColor = COLORS[0];
+        let currentFortuneData = null;
+
+        function showToast(icon, msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastIcon').textContent = icon;
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+
+        function copyTextFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+            } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        function renderColorPalette() {
+            const wrap = document.getElementById('colorPalette');
+            wrap.innerHTML = '';
+            COLORS.forEach(c => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const active = selectedColor.id === c.id;
+                btn.className = `flex items-center gap-2.5 px-3 py-2.5 rounded-xl border-2 text-left text-xs sm:text-sm font-bold transition ${
+                    active ? 'border-red-800 bg-amber-50 shadow-md ring-2 ring-amber-400' : 'border-slate-200 bg-white hover:border-amber-300'
+                }`;
+                btn.innerHTML = `<span class="w-5 h-5 rounded-full shrink-0 border border-black/10" style="background:${c.hex}"></span><span class="truncate text-slate-800">${c.name}</span>`;
+                btn.addEventListener('click', () => {
+                    selectedColor = c;
+                    renderColorPalette();
+                });
+                wrap.appendChild(btn);
+            });
+        }
+
+        const letterInputs = Array.from(document.querySelectorAll('.letter-input'));
+        const numberInputs = Array.from(document.querySelectorAll('.number-input'));
+
+        letterInputs.forEach((inp, idx) => {
+            inp.addEventListener('input', () => {
+                inp.value = inp.value.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 1);
+                if (inp.value && idx < 3) letterInputs[idx + 1].focus();
+                else if (inp.value && idx === 3) numberInputs[0].focus();
+            });
+            inp.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !inp.value && idx > 0) letterInputs[idx - 1].focus();
+            });
+        });
+
+        numberInputs.forEach((inp, idx) => {
+            inp.addEventListener('input', () => {
+                inp.value = inp.value.replace(/[^0-9]/g, '').slice(0, 1);
+                if (inp.value && idx < 3) numberInputs[idx + 1].focus();
+            });
+            inp.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !inp.value && idx > 0) numberInputs[idx - 1].focus();
+                else if (e.key === 'Backspace' && !inp.value && idx === 0) letterInputs[3].focus();
+            });
+        });
+
+        document.getElementById('randomBtn').addEventListener('click', () => {
+            const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            letterInputs.forEach(inp => inp.value = alpha[Math.floor(Math.random() * alpha.length)]);
+            numberInputs.forEach(inp => inp.value = String(Math.floor(Math.random() * 10)));
+            selectedColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+            renderColorPalette();
+            showToast('🎲', 'Đã gieo ngẫu nhiên bộ thông số mới!');
+        });
+
+        /* =========================================================
+           3. THUẬT TOÁN BĂM XÁC ĐỊNH & TẠO ĐỒ THỊ SVG
+        ========================================================= */
+        function deterministicHash(str) {
+            let h = 2166136261;
+            for (let i = 0; i < str.length; i++) {
+                h ^= str.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return h >>> 0;
+        }
+
+        function buildChartSVG(seed, colorHex) {
+            const pts = [];
+            for (let i = 0; i < 12; i++) {
+                const v = 22 + ((seed + i * 37 + (i * i * 13)) % 68);
+                const x = 18 + i * 24;
+                const y = 96 - (v * 0.78);
+                pts.push({ x, y, m: i + 1 });
+            }
+            const poly = pts.map(p => `${p.x},${p.y.toFixed(1)}`).join(' ');
+            const area = `18,96 ${poly} 282,96`;
+            const circles = pts.map(p => `<circle cx="${p.x}" cy="${p.y.toFixed(1)}" r="3.2" fill="${colorHex}" stroke="#fff" stroke-width="1.2"/>`).join('');
+            const labels = pts.filter((_, i) => i % 2 === 0).map(p => `<text x="${p.x}" y="110" font-size="8.5" text-anchor="middle" fill="#64748b">T${p.m}</text>`).join('');
+            return `
+                <svg viewBox="0 0 300 116" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="12" y1="96" x2="290" y2="96" stroke="#cbd5e1" stroke-width="1"/>
+                    <polygon points="${area}" fill="${colorHex}" opacity="0.16"/>
+                    <polyline points="${poly}" fill="none" stroke="${colorHex}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    ${circles}
+                    ${labels}
+                </svg>
+            `;
+        }
+
+        function computeFortune(letters, numbers, color, name) {
+            const key = `${letters}-${numbers}-${color.id}`;
+            const h1 = deterministicHash(key);
+            const h2 = deterministicHash(key + '#love');
+            const h3 = deterministicHash(key + '#wealth');
+            const h4 = deterministicHash(key + '#health');
+            const h5 = deterministicHash(key + '#advice');
+            const h6 = deterministicHash(key + '#tip');
+            const h7 = deterministicHash(key + '#peak');
+
+            const asciiSum = letters.split('').reduce((s, ch) => s + ch.charCodeAt(0), 0);
+            const n = numbers.split('').map(Number);
+            const a = n[0], b = n[1], c = n[2], d = n[3];
+            const det = a * d - b * c;
+            const matrixStr = `[[${a}, ${b}], [${c}, ${d}]]`;
+            const luckScore = 76 + (h1 % 24);
+            const fObj = FORTUNE_TITLES[h1 % FORTUNE_TITLES.length];
+            const lucky1 = String((asciiSum + a + d) % 100).padStart(2, '0');
+            const lucky2 = String((h1 % 89) + 10);
+
+            return {
+                timestamp: new Date().toLocaleString('vi-VN'),
+                name: name.trim(),
+                letters,
+                numbers,
+                color,
+                colorName: color.name,
+                asciiSum,
+                matrixStr,
+                det,
+                luckScore,
+                title: fObj.title,
+                fortuneTitle: fObj.title,
+                sub: fObj.sub,
+                love: LOVE_LIST[h2 % LOVE_LIST.length],
+                wealth: WEALTH_LIST[h3 % WEALTH_LIST.length],
+                health: HEALTH_LIST[h4 % HEALTH_LIST.length],
+                advice: ADVICE_LIST[h5 % ADVICE_LIST.length],
+                tip: TIP_LIST[h6 % TIP_LIST.length],
+                peakTime: PEAK_LIST[h7 % PEAK_LIST.length],
+                luckyNums: `${lucky1} • ${lucky2}`,
+                seed: h1
+            };
+        }
+
+        function renderResult(data) {
+            currentFortuneData = data;
+            const ownerEl = document.getElementById('resOwner');
+            if (data.name) {
+                ownerEl.textContent = `Dành tặng: ${data.name}`;
+                ownerEl.classList.remove('hidden');
+            } else {
+                ownerEl.classList.add('hidden');
+            }
+            document.getElementById('resTitle').textContent = data.title;
+            document.getElementById('resSub').textContent = `"${data.sub}"`;
+            document.getElementById('resLuckBadge').textContent = `✨ Cát tường: ${data.luckScore}%`;
+            const cb = document.getElementById('resColorBadge');
+            cb.textContent = `🎨 Màu: ${data.color.name}`;
+            cb.style.backgroundColor = data.color.hex;
+
+            document.getElementById('resLetters').textContent = data.letters;
+            document.getElementById('resAscii').textContent = data.asciiSum;
+            document.getElementById('resNumbers').textContent = data.numbers;
+            document.getElementById('resMatrix').textContent = data.matrixStr;
+            document.getElementById('resDet').textContent = data.det;
+            document.getElementById('resLuckyNums').textContent = data.luckyNums;
+            document.getElementById('resPeak').textContent = data.peakTime;
+            document.getElementById('resChartWrap').innerHTML = buildChartSVG(data.seed, data.color.hex);
+
+            document.getElementById('resLove').textContent = data.love;
+            document.getElementById('resWealth').textContent = data.wealth;
+            document.getElementById('resHealth').textContent = data.health;
+            document.getElementById('resAdvice').textContent = data.advice;
+            document.getElementById('resTip').textContent = data.tip;
+
+            document.getElementById('loadingSection').classList.add('hidden');
+            document.getElementById('resultSection').classList.remove('hidden');
+            document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            triggerFireworksBurst();
+        }
+
+        document.getElementById('castBtn').addEventListener('click', () => {
+            const letters = letterInputs.map(i => i.value.trim().toUpperCase()).join('');
+            const numbers = numberInputs.map(i => i.value.trim()).join('');
+            if (letters.length < 4 || numbers.length < 4) {
+                showToast('⚠️', 'Bạn nhớ nhập đủ 4 chữ cái (A–Z) và 4 con số (0–9) nhé!');
+                return;
+            }
+            const name = document.getElementById('userNameInput').value;
+
+            document.getElementById('resultSection').classList.add('hidden');
+            document.getElementById('loadingSection').classList.remove('hidden');
+            const bar = document.getElementById('loadingBar');
+            const txt = document.getElementById('loadingText');
+            const steps = [
+                'Đang tính tổng mã ASCII 4 chữ cái...',
+                'Đang lập ma trận 2×2 và tính định thức det(A)...',
+                'Đang khai triển chuỗi Taylor năng lượng Đinh Mùi 2027...'
+            ];
+            let step = 0;
+            bar.style.width = '25%';
+            txt.textContent = steps[0];
+
+            const timer = setInterval(() => {
+                step++;
+                if (step < steps.length) {
+                    bar.style.width = `${25 + step * 32}%`;
+                    txt.textContent = steps[step];
+                } else {
+                    clearInterval(timer);
+                    bar.style.width = '100%';
+                    const data = computeFortune(letters, numbers, selectedColor, name);
+                    saveHistory(data);
+                    renderResult(data);
+                    // Gửi ngầm kết quả về Google Sheets/Drive nếu GOOGLE_SCRIPT_URL đã được điền
+                    sendResultToSheet({
+                        timestamp: data.timestamp,
+                        name: data.name || 'Ẩn danh',
+                        letters: data.letters,
+                        numbers: data.numbers,
+                        colorName: data.colorName,
+                        matrixStr: data.matrixStr,
+                        det: data.det,
+                        asciiSum: data.asciiSum,
+                        fortuneTitle: data.fortuneTitle,
+                        luckScore: data.luckScore,
+                        luckyNums: data.luckyNums
+                    });
+                }
+            }, 420);
+        });
+
+        document.getElementById('recastBtn').addEventListener('click', () => {
+            document.getElementById('inputSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        /* =========================================================
+           4. LỊCH SỬ GIEO QUẺ, SAO CHÉP & XUẤT CSV
+        ========================================================= */
+        function getHistory() {
+            try {
+                return JSON.parse(localStorage.getItem(LS_HISTORY_KEY) || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveHistory(data) {
+            const list = getHistory();
+            list.unshift(data);
+            localStorage.setItem(LS_HISTORY_KEY, JSON.stringify(list.slice(0, 50)));
+            renderHistory();
+        }
+
+        function renderHistory() {
+            const list = getHistory();
+            document.getElementById('historyCount').textContent = list.length;
+            const wrap = document.getElementById('historyList');
+            if (list.length === 0) {
+                wrap.innerHTML = '<div class="text-slate-500 italic text-center py-4">Chưa có quẻ nào được gieo. Hãy thử gieo quẻ đầu năm ngay nhé!</div>';
+                return;
+            }
+            wrap.innerHTML = list.map((item, idx) => `
+                <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-amber-50/70 border border-amber-200">
+                    <div>
+                        <span class="font-bold text-red-900">${item.letters}-${item.numbers}</span>
+                        <span class="text-slate-600">• ${item.colorName} •</span>
+                        <span class="font-semibold text-amber-800">${item.title}</span>
+                        <span class="text-slate-400 text-xs block sm:inline sm:ml-2">${item.timestamp}</span>
+                    </div>
+                    <button type="button" data-hidx="${idx}" class="view-hist-btn px-2.5 py-1 rounded-lg bg-white hover:bg-red-50 border border-red-200 text-red-800 font-bold text-xs">
+                        Xem lại
+                    </button>
+                </div>
+            `).join('');
+
+            wrap.querySelectorAll('.view-hist-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const item = getHistory()[Number(btn.dataset.hidx)];
+                    if (item) renderResult(item);
+                });
+            });
+        }
+
+        document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+            localStorage.removeItem(LS_HISTORY_KEY);
+            renderHistory();
+            showToast('🗑️', 'Đã xóa lịch sử gieo quẻ.');
+        });
+
+        document.getElementById('exportCsvBtn').addEventListener('click', () => {
+            const list = getHistory();
+            if (list.length === 0) {
+                showToast('⚠️', 'Chưa có lịch sử để xuất CSV!');
+                return;
+            }
+            const header = ['Thời gian', 'Họ tên', '4 Chữ cái', '4 Con số', 'Màu sắc', 'Ma trận 2x2', 'det(A)', 'Tổng ASCII', 'Tên quẻ', 'Cát tường (%)', 'Số may mắn'];
+            const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+            const rows = list.map(d => [
+                d.timestamp, d.name || 'Ẩn danh', d.letters, d.numbers, d.colorName,
+                d.matrixStr, d.det, d.asciiSum, d.title, d.luckScore, d.luckyNums
+            ].map(esc).join(','));
+            const csv = '\uFEFF' + [header.map(esc).join(','), ...rows].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Lich-Su-Boi-Que-Toan-Hoc-2027.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('📥', 'Đã xuất lịch sử file CSV!');
+        });
+
+        document.getElementById('copyBtn').addEventListener('click', () => {
+            if (!currentFortuneData) return;
+            const d = currentFortuneData;
+            const text = [
+                'QUẺ XUÂN TOÁN HỌC 2027 • ĐINH MÙI',
+                d.name ? `Dành tặng: ${d.name}` : '',
+                `Quẻ: ${d.title} (${d.luckScore}%)`,
+                `Thông số: ${d.letters} | ${d.numbers} | Màu: ${d.colorName} | A=${d.matrixStr} | det(A)=${d.det}`,
+                `• Tình duyên: ${d.love}`,
+                `• Tài lộc: ${d.wealth}`,
+                `• Sức khỏe: ${d.health}`,
+                `• Định lý 2027: ${d.advice}`,
+                `• Mẹo hóa giải: ${d.tip}`,
+                `• Số may mắn: ${d.luckyNums} | Cực đại: ${d.peakTime}`,
+                '© NDHUY'
+            ].filter(Boolean).join('\n');
+            copyTextFallback(text);
+            showToast('📄', 'Đã sao chép nội dung quẻ!');
+        });
+
+        /* =========================================================
+           5. XUẤT ẢNH THIỆP QUẺ PNG (900x1200) CÂN GỌN BẰNG CANVAS
+        ========================================================= */
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            if (!currentFortuneData) return;
+            const d = currentFortuneData;
+            const canvas = document.getElementById('exportCanvas');
+            canvas.width = 900;
+            canvas.height = 1200;
+            const ctx = canvas.getContext('2d');
+
+            const grad = ctx.createLinearGradient(0, 0, 900, 1200);
+            grad.addColorStop(0, '#FFFDF5');
+            grad.addColorStop(0.5, '#FEF9E7');
+            grad.addColorStop(1, '#FEF3C7');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 900, 1200);
+
+            ctx.strokeStyle = '#991B1B';
+            ctx.lineWidth = 14;
+            ctx.strokeRect(22, 22, 856, 1156);
+            ctx.strokeStyle = '#F59E0B';
+            ctx.lineWidth = 3.5;
+            ctx.strokeRect(38, 38, 824, 1124);
+
+            function drawBlossom(cx, cy, r, petalColor, strokeColor, centerColor) {
+                ctx.save();
+                ctx.translate(cx, cy);
+                for (let i = 0; i < 5; i++) {
+                    ctx.save();
+                    ctx.rotate((Math.PI * 2 * i) / 5);
+                    ctx.beginPath();
+                    ctx.ellipse(0, -r * 0.9, r * 0.56, r * 0.78, 0, 0, Math.PI * 2);
+                    ctx.fillStyle = petalColor;
+                    ctx.fill();
+                    ctx.strokeStyle = strokeColor;
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+                    ctx.restore();
+                }
+                ctx.beginPath();
+                ctx.arc(0, 0, r * 0.36, 0, Math.PI * 2);
+                ctx.fillStyle = centerColor;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            drawBlossom(74, 74, 19, '#FDE047', '#D97706', '#B91C1C');
+            drawBlossom(114, 62, 11, '#FACC15', '#D97706', '#991B1B');
+            drawBlossom(826, 74, 19, '#F9A8D4', '#DB2777', '#F59E0B');
+            drawBlossom(786, 62, 11, '#F472B6', '#BE185D', '#F59E0B');
+            drawBlossom(74, 1126, 17, '#F9A8D4', '#DB2777', '#F59E0B');
+            drawBlossom(826, 1126, 17, '#FDE047', '#D97706', '#B91C1C');
+
+            function roundRect(x, y, w, h, radius) {
+                ctx.beginPath();
+                ctx.moveTo(x + radius, y);
+                ctx.lineTo(x + w - radius, y);
+                ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+                ctx.lineTo(x + w, y + h - radius);
+                ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+                ctx.lineTo(x + radius, y + h);
+                ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+                ctx.lineTo(x, y + radius);
+                ctx.quadraticCurveTo(x, y, x + radius, y);
+                ctx.closePath();
+            }
+
+            function wrapText(text, x, y, maxWidth, lineHeight) {
+                const words = text.split(' ');
+                let line = '';
+                let curY = y;
+                for (let n = 0; n < words.length; n++) {
+                    const testLine = line + words[n] + ' ';
+                    if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+                        ctx.fillText(line.trim(), x, curY);
+                        line = words[n] + ' ';
+                        curY += lineHeight;
+                    } else {
+                        line = testLine;
+                    }
+                }
+                if (line.trim()) ctx.fillText(line.trim(), x, curY);
+                return curY + lineHeight;
+            }
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#991B1B';
+            ctx.font = 'bold 22px "Be Vietnam Pro", sans-serif';
+            ctx.fillText('QUẺ XUÂN TOÁN HỌC 2027 • ĐINH MÙI', 450, 96);
+
+            let curTop = 128;
+            if (d.name) {
+                ctx.fillStyle = '#B45309';
+                ctx.font = 'bold 21px "Be Vietnam Pro", sans-serif';
+                ctx.fillText(`Dành tặng: ${d.name}`, 450, curTop);
+                curTop += 34;
+            }
+
+            ctx.font = 'bold 44px "Playfair Display", serif';
+            ctx.fillStyle = '#7F1D1D';
+            ctx.fillText(d.title, 450, curTop + 26);
+
+            ctx.font = 'italic 19px "Be Vietnam Pro", sans-serif';
+            ctx.fillStyle = '#57534E';
+            ctx.fillText(`"${d.sub}"`, 450, curTop + 62);
+
+            const badgeY = curTop + 86;
+            roundRect(210, badgeY, 480, 46, 23);
+            ctx.fillStyle = '#991B1B';
+            ctx.fill();
+            ctx.fillStyle = '#FEF08A';
+            ctx.font = 'bold 21px "Be Vietnam Pro", sans-serif';
+            ctx.fillText(`Cát Tường: ${d.luckScore}%   •   Màu: ${d.color.name}`, 450, badgeY + 30);
+
+            const mathY = badgeY + 66;
+            roundRect(66, mathY, 768, 72, 16);
+            ctx.fillStyle = '#1E1B18';
+            ctx.fill();
+            ctx.strokeStyle = '#F59E0B';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = '#FDE68A';
+            ctx.font = 'bold 18px monospace';
+            ctx.fillText(`4 chữ: ${d.letters} (∑ASCII=${d.asciiSum})  |  4 số: ${d.numbers}  |  A=${d.matrixStr}  |  det(A)=${d.det}`, 450, mathY + 43);
+
+            const cardSections = [
+                { icon: '💖 TÌNH DUYÊN & GIAO HẢO', color: '#BE185D', bg: '#FDF2F8', text: d.love },
+                { icon: '💰 TÀI LỘC & CÔNG DANH', color: '#B45309', bg: '#FFFBEB', text: d.wealth },
+                { icon: '🌿 SỨC KHỎE & NĂNG LƯỢNG', color: '#0F766E', bg: '#F0FDFA', text: d.health },
+                { icon: '📜 ĐỊNH LÝ CẦN NHỚ 2027', color: '#991B1B', bg: '#FEF2F2', text: d.advice }
+            ];
+
+            const colW = 372;
+            const gap = 24;
+            const startX = 66;
+            const row1Y = mathY + 94;
+            const boxH = 220;
+
+            cardSections.forEach((s, idx) => {
+                const col = idx % 2;
+                const row = Math.floor(idx / 2);
+                const x = startX + col * (colW + gap);
+                const y = row1Y + row * (boxH + 20);
+
+                roundRect(x, y, colW, boxH, 18);
+                ctx.fillStyle = s.bg;
+                ctx.fill();
+                ctx.strokeStyle = s.color;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.textAlign = 'left';
+                ctx.fillStyle = s.color;
+                ctx.font = 'bold 16px "Be Vietnam Pro", sans-serif';
+                ctx.fillText(s.icon, x + 20, y + 36);
+
+                ctx.fillStyle = '#1E293B';
+                ctx.font = '18px "Be Vietnam Pro", sans-serif';
+                wrapText(s.text, x + 20, y + 70, colW - 40, 26);
+            });
+
+            const tipY = row1Y + (boxH + 20) * 2;
+            roundRect(66, tipY, 768, 128, 18);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.strokeStyle = '#D97706';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#991B1B';
+            ctx.font = 'bold 18px "Be Vietnam Pro", sans-serif';
+            ctx.fillText('🛡️ MẸO HÓA GIẢI HÀI HƯỚC', 90, tipY + 34);
+            ctx.fillStyle = '#334155';
+            ctx.font = '18px "Be Vietnam Pro", sans-serif';
+            wrapText(d.tip, 90, tipY + 64, 720, 25);
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#78350F';
+            ctx.font = 'bold 19px "Be Vietnam Pro", sans-serif';
+            ctx.fillText(`🔢 Số may mắn: ${d.luckyNums}   |   🚀 Cực đại: ${d.peakTime}`, 450, tipY + 114);
+
+            ctx.fillStyle = '#991B1B';
+            ctx.font = 'bold 20px "Be Vietnam Pro", sans-serif';
+            ctx.fillText('Vui Xuân Bói Quẻ Toán Học 2027 • © NDHUY', 450, 1132);
+
+            const link = document.createElement('a');
+            link.download = `Que-Xuan-Toan-Hoc-2027-${d.letters}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('🖼️', 'Đã tải thiệp quẻ PNG Tết cân gọn về máy!');
+        });
+
+        /* =========================================================
+           6. HIỆU ỨNG CÁNH HOA MAI & HOA ĐÀO RƠI + PHÁO HOA
+        ========================================================= */
+        const fxCanvas = document.getElementById('fxCanvas');
+        const fxCtx = fxCanvas.getContext('2d');
+        const petals = [];
+        const sparks = [];
+
+        function resizeFxCanvas() {
+            fxCanvas.width = window.innerWidth;
+            fxCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeFxCanvas);
+        resizeFxCanvas();
+
+        for (let i = 0; i < 28; i++) {
+            petals.push({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                r: 4 + Math.random() * 5,
+                speedY: 0.6 + Math.random() * 1.1,
+                speedX: Math.sin(Math.random() * 6) * 0.5,
+                rot: Math.random() * Math.PI * 2,
+                rotSpeed: (Math.random() - 0.5) * 0.03,
+                type: i % 2 === 0 ? 'mai' : 'dao'
+            });
+        }
+
+        function triggerFireworksBurst() {
+            const colors = ['#F59E0B', '#DC2626', '#FDE047', '#F472B6', '#0D9488', '#FB923C'];
+            for (let b = 0; b < 3; b++) {
+                const cx = window.innerWidth * (0.25 + b * 0.25);
+                const cy = window.innerHeight * (0.2 + Math.random() * 0.2);
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                for (let i = 0; i < 32; i++) {
+                    const angle = (Math.PI * 2 * i) / 32;
+                    const speed = 2 + Math.random() * 4;
+                    sparks.push({ x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, alpha: 1, color });
+                }
+            }
+        }
+
+        function animateFX() {
+            fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+            petals.forEach(p => {
+                p.y += p.speedY;
+                p.x += p.speedX + Math.sin(p.y * 0.01) * 0.35;
+                p.rot += p.rotSpeed;
+                if (p.y > fxCanvas.height + 15) {
+                    p.y = -15;
+                    p.x = Math.random() * fxCanvas.width;
+                }
+                fxCtx.save();
+                fxCtx.translate(p.x, p.y);
+                fxCtx.rotate(p.rot);
+                fxCtx.fillStyle = p.type === 'mai' ? 'rgba(250, 204, 21, 0.78)' : 'rgba(244, 114, 182, 0.72)';
+                fxCtx.beginPath();
+                fxCtx.ellipse(0, 0, p.r, p.r * 0.6, 0, 0, Math.PI * 2);
+                fxCtx.fill();
+                fxCtx.restore();
+            });
+
+            for (let i = sparks.length - 1; i >= 0; i--) {
+                const s = sparks[i];
+                s.x += s.vx;
+                s.y += s.vy;
+                s.vy += 0.06;
+                s.alpha -= 0.02;
+                if (s.alpha <= 0) {
+                    sparks.splice(i, 1);
+                    continue;
+                }
+                fxCtx.globalAlpha = s.alpha;
+                fxCtx.fillStyle = s.color;
+                fxCtx.beginPath();
+                fxCtx.arc(s.x, s.y, 3, 0, Math.PI * 2);
+                fxCtx.fill();
+                fxCtx.globalAlpha = 1;
+            }
+
+            requestAnimationFrame(animateFX);
+        }
+
+        renderColorPalette();
+        renderHistory();
+        animateFX();
+    </script>
+</body>
+</html>
